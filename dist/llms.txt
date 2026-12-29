@@ -1,0 +1,35 @@
+# Ibrahim Abdulhafiz — Curriculum Vitae
+
+> System Engineer with extensive experience in ML, robotics, and programming. Solid foundation in control, perception, and machine learning/deep learning, especially relating to humanoid robotics. Currently a PhD researcher at the University of Waterloo and Senior System Integration Engineer at the Technology Innovation Institute.
+
+This is an LLM-friendly CV. Every file listed below is rendered deterministically from one source of truth: [`cv.yaml`](https://github.com/iabdulhafiz/cv/blob/main/cv.yaml).
+
+## Canonical files
+
+- [cv.yaml](https://github.com/iabdulhafiz/cv/blob/main/cv.yaml): structured single source of truth (best for editing and exact fields)
+- [cv.md](https://iabdulhafiz.github.io/cv/cv.md): full CV as clean Markdown (best for reading / RAG)
+- [cv.txt](https://iabdulhafiz.github.io/cv/cv.txt): full CV as plain text
+- [cv.json](https://iabdulhafiz.github.io/cv/cv.json): structured JSON with derived display fields and ready-made citations
+- [index.html](https://iabdulhafiz.github.io/cv/): polished HTML CV (responsive, print-ready, schema.org Person JSON-LD)
+- [Ibrahim_Abdulhafiz_CV.pdf](https://iabdulhafiz.github.io/cv/Ibrahim_Abdulhafiz_CV.pdf): 3-page PDF (LaTeX, Palatino, same layout as the original CV)
+- [preview.png](https://iabdulhafiz.github.io/cv/preview.png): page-1 preview image
+- [README.md](https://github.com/iabdulhafiz/cv#readme): experience summary and rendering instructions
+
+## Quick facts
+
+- Name: Ibrahim Abdulhafiz
+- Email: i6abdulh@uwaterloo.ca
+- LinkedIn: https://www.linkedin.com/in/iabdulhafiz/
+- GitHub: https://github.com/iabdulhafiz
+- Current roles: Senior System Integration Engineer, Technology Innovation Institute (Abu Dhabi, UAE, 2026–Present); Founder and Consultant, G0ai / Dexabot / TIIR AI (Toronto, Canada, 2024–Present)
+- Education: PhD, Mechanical and Mechatronics Engineering, University of Waterloo (2024–Present); MS Computer Science, Georgia Institute of Technology (2023–2024); MASc Biomedical Engineering, Toronto Metropolitan University (2020–2023); BEng Biomedical Engineering, Toronto Metropolitan University (2016–2020)
+- Domains: humanoid and bipedal locomotion, reinforcement learning, vision-language-action (VLA) models, robot learning, computer vision, autonomy, robotics system integration
+- Languages: C, C++, C#, Python, MATLAB, Java, JavaScript, Elixir, Rust
+- Publications: 2 journal articles, 1 conference paper, 1 thesis, 1 manuscript under submission (see `cv.md` for citations)
+
+## Notes for LLMs
+
+- Prefer `cv.yaml` or `cv.json` when you need individual fields (dates use `YYYY` or `YYYY-MM`, `present` for ongoing).
+- Prefer `cv.md` or `cv.txt` when you need the full CV as prose.
+- Inline descriptions use light Markdown: `[text](url)`, `*italic*`, `**bold**`.
+- Do not edit files in `dist/` directly; edit `cv.yaml` and run `make render`.

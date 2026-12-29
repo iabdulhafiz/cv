@@ -1,0 +1,575 @@
+%
+%Academic CV LaTeX Template
+% Author: Dubasi Pavan Kumar
+% LinkedIn: https://www.linkedin.com/in/im-pavankumar/
+% License: MIT
+%
+% For errors, suggestions, or improvements, please contact:
+% Email: pavankumard.pg19.ma@nitp.ac.in
+%
+
+
+
+\documentclass[a4paper,11pt]{article}
+
+% Package imports
+\usepackage{latexsym}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{ragged2e}
+\usepackage[empty]{fullpage}
+\usepackage{wrapfig}
+\usepackage{lipsum}
+\usepackage{tabularx}
+\usepackage{titlesec}
+\usepackage{geometry}
+\usepackage{marvosym}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{cfr-lm}
+\usepackage[T1]{fontenc}
+\usepackage{fontawesome5}
+
+% Color definitions
+\definecolor{darkblue}{RGB}{0,0,139}
+
+% Page layout
+\setlength{\multicolsep}{0pt} 
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\geometry{left=1.4cm, top=0.8cm, right=1.2cm, bottom=1cm}
+\setlength{\footskip}{5pt} % Addressing fancyhdr warning
+
+% Hyperlink setup (moved after fancyhdr to address warning)
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkblue,
+    filecolor=darkblue,
+    urlcolor=darkblue,
+}
+
+% Custom box settings
+\usepackage[most]{tcolorbox}
+\tcbset{
+    frame code={},
+    center title,
+    left=0pt,
+    right=0pt,
+    top=0pt,
+    bottom=0pt,
+    colback=gray!20,
+    colframe=white,
+    width=\dimexpr\textwidth\relax,
+    enlarge left by=-2mm,
+    boxsep=4pt,
+    arc=0pt,outer arc=0pt,
+}
+
+% URL style
+\urlstyle{same}
+
+% Text alignment
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Section formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-7pt}]
+
+% Custom commands
+\newcommand{\resumeItem}[2]{
+  \item{
+    \textbf{#1}{\hspace{0.5mm}#2 \vspace{-0.5mm}}
+  }
+}
+
+\newcommand{\resumePOR}[3]{
+\vspace{0.5mm}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+        \textbf{#1}\hspace{0.3mm}#2 & \textit{\small{#3}} 
+    \end{tabular*}
+    \vspace{-2mm}
+}
+
+\newcommand{\resumeSubheading}[4]{
+\vspace{0.5mm}\item
+    \begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
+        \textbf{#1} & \textit{\footnotesize{#4}} \\
+        \textit{\footnotesize{#3}} &  \footnotesize{#2}\\
+    \end{tabular*}
+    \vspace{-2.4mm}
+}
+
+\newcommand{\resumeProject}[4]{
+\vspace{0.5mm}\item
+    \begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
+        \textbf{#1} & \textit{\footnotesize{#3}} \\
+        \footnotesize{\textit{#2}} & \footnotesize{#4}
+    \end{tabular*}
+    \vspace{-2.4mm}
+}
+
+\newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{-4pt}}
+
+\renewcommand{\labelitemi}{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\renewcommand{\labelitemii}{$\vcenter{\hbox{\tiny$\circ$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*,labelsep=1mm]}
+\newcommand{\resumeHeadingSkillStart}{\begin{itemize}[leftmargin=*,itemsep=1.7mm, rightmargin=2ex]}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=*,labelsep=1mm,itemsep=0.5mm]}
+
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}\vspace{2mm}}
+\newcommand{\resumeHeadingSkillEnd}{\end{itemize}\vspace{-2mm}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-2mm}}
+\newcommand{\cvsection}[1]{%
+\vspace{2mm}
+\begin{tcolorbox}
+    \textbf{\large #1}
+\end{tcolorbox}
+    \vspace{-4mm}
+}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}%
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}%
+\newcolumntype{C}{>{\centering\arraybackslash}X}%
+
+% Commands for icon sizing and positioning
+\newcommand{\socialicon}[1]{\raisebox{-0.05em}{\resizebox{!}{1em}{#1}}}
+\newcommand{\ieeeicon}[1]{\raisebox{-0.3em}{\resizebox{!}{1.3em}{#1}}}
+
+% Font options
+\newcommand{\headerfonti}{\fontfamily{phv}\selectfont} % Helvetica-like (similar to Arial/Calibri)
+\newcommand{\headerfontii}{\fontfamily{ptm}\selectfont} % Times-like (similar to Times New Roman)
+\newcommand{\headerfontiii}{\fontfamily{ppl}\selectfont} % Palatino (elegant serif)
+\newcommand{\headerfontiv}{\fontfamily{pbk}\selectfont} % Bookman (readable serif)
+\newcommand{\headerfontv}{\fontfamily{pag}\selectfont} % Avant Garde-like (similar to Trebuchet MS)
+\newcommand{\headerfontvi}{\fontfamily{cmss}\selectfont} % Computer Modern Sans Serif
+\newcommand{\headerfontvii}{\fontfamily{qhv}\selectfont} % Quasi-Helvetica (another Arial/Calibri alternative)
+\newcommand{\headerfontviii}{\fontfamily{qpl}\selectfont} % Quasi-Palatino (another elegant serif option)
+\newcommand{\headerfontix}{\fontfamily{qtm}\selectfont} % Quasi-Times (another Times New Roman alternative)
+\newcommand{\headerfontx}{\fontfamily{bch}\selectfont} % Charter (clean serif font)
+
+\begin{document}
+\headerfontiii
+
+% Header
+\begin{center}
+    {\Huge\textbf{IBRAHIM ABDULHAFIZ}}
+\end{center}
+\vspace{-6mm}
+
+\begin{center}
+    \small{
+    \href{mailto:i6abdulh@uwaterloo.ca}{i6abdulh@uwaterloo.ca} 
+    % | 
+    % \href{https://www.g0ai.com/}{g0ai.com}
+    }
+\end{center}
+\vspace{-6mm}
+
+\begin{center}
+    \small{
+    \socialicon{\faLinkedin} \href{https://www.linkedin.com/in/iabdulhafiz/}{iabdulhafiz} | 
+    \socialicon{\faGithub} \href{https://github.com/iabdulhafiz}{iabdulhafiz} %| 
+    % \ieeeicon{\includegraphics[height=1.3em]{ieee_collabratec_icon.png}} \href{https://ieee-collabratec.ieee.org/app/p/your-profile}{your-profile} |
+    % \socialicon{\faTwitter} \href{https://twitter.com/your-handle}{your-handle}
+    }
+\end{center}
+\vspace{-6mm}
+% \begin{center}
+%     \small{Toronto, Ontario, Canada}
+% \end{center}
+
+\vspace{-4mm}
+
+\section{\textbf{Objective}}
+\vspace{1mm}
+\small{
+System Engineer with extensive experience in ML, robotics, and programming. Solid foundation in control, perception, and machine learning/deep learning, especially relating to humanoid robotics. Self-motivated with great leadership skills and entrepreneurial talent. Open-minded and research enthusiast.
+}
+% \vspace{-2mm}
+
+
+\section{\textbf{Education}}
+\vspace{-0.4mm}
+\resumeSubHeadingListStart
+
+
+\resumeSubheading
+{University of Waterloo}{Waterloo, Canada}
+{Doctor of Philosophy (PhD), Mechanical and Mechatronics Engineering}{2024 - Present}
+\resumeItemListStart
+\item Graduate researcher at \href{https://uwaterloo.ca/active-and-interactive-robotics-lab/}{Active and Interactive Robotics Lab \faIcon{globe}}
+\item Thesis on bipedal and humanoid locomotion in human-centric environments using RL simulation
+\resumeItemListEnd
+
+\resumeSubheading
+{Georgia Institute of Technology}{Atlanta, USA}
+{Master of Science (MS), Computer Science}{2023 - 2024}
+\resumeItemListStart
+\item GPA: 3.75/4.00
+\item Specialization in Computational Perception and Robotics, with courses for robotics, GPU design and vision AI
+\item Presented workshop on \href{https://omscs.gatech.edu/introduction-ros-industry-standard-robot-operating-system}{Introduction to Robotics and ROS \faIcon{globe}}
+\resumeItemListEnd
+
+\resumeSubheading
+{Toronto Metropolitan University}{Toronto, Canada}
+{Master of Applied Science (MASc), Biomedical Engineering}{2020 - 2023}
+\resumeItemListStart
+\item GPA: 3.83/4.33
+\item Thesis research includes application of deep-learning of ultrasound-based catheter for 3D shape estimation
+\item Implemented novel e2e DL using modified U-Net / LSTM networks, accepted to RA-L and presented at IROS 2024
+\item Compared various classical estimation filters (Particle Filter, Kalman Filter, etc.) to estimate 3D shape of catheter
+\item Received \textit{Teaching Assistant} for Control Systems (MEC709), covering topics about robotics, control, Simulink, etc.
+\resumeItemListEnd
+
+\resumeSubheading
+{Toronto Metropolitan University}{Toronto, Canada}
+{Bachelor of Engineering (BEng), Biomedical Engineering}{2016 - 2020}
+\resumeItemListStart
+\item GPA: 3.98/4.33
+\item Capstone project based on EMG (muscle)-actuated prosthetic hand extended into start-up \textit{Intelligent Prosthetics}
+\item Developed prototype of novel prosthetic hand with camera in the palm to determine grasping method
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+\section{\textbf{Experience}}
+\vspace{-0.4mm}
+  \resumeSubHeadingListStart
+  \resumeSubheading
+    {Technology Innovation Institute [\href{https://tii.ae}{\faIcon{globe}}]}{Abu Dhabi, UAE}
+    {Senior System Integration Engineer}{2026 - Present}
+    \resumeItemListStart
+      \item Working on System Design of Humanoids
+      \item Training and validating custom RL and VLA loco-manipulation architectures
+      \item Developing the underlying stack for humanoid operations in uncontrolled environments
+    \resumeItemListEnd
+  \resumeSubheading
+    {G0ai [\href{https://g0ai.com}{\faIcon{globe}}] / Dexabot [\href{https://dexabot.com}{\faIcon{globe}}] / TIIR AI [\href{https://tiir.ai}{\faIcon{globe}}]}{Toronto, Canada}
+    {Founder and Consultant}{2024 - Present}
+    \resumeItemListStart
+      \item Founded and led the startup to accelerate embodied AI development
+      \item Fusing teleoperation with autonomy to enable early deployment of autonomous robotic agents
+      \item Achieved first-of-a-kind teleoperation drive on a car (robotic test platform) conducted via mobile data over 3,000 km away with custom-built hardware interface \href{https://www.youtube.com/watch?v=f2BrYkOUU0o}{[DEMO] \faIcon{globe}}
+      \item Worked on a consulting project that uses drones for security and autonomous delivery
+      \item Successfully developed a novel patentable autonomous payload deployment system.
+      \item Deployed a 100\% autonomous flight using combination of in-house developed and open-source hardware and software (PX4, Ardupilot, QGC, ROS, Arduino, etc.)
+    \resumeItemListEnd
+  \resumeSubheading
+      {{Pilotier [\href{https://www.pilotier.com}{\faIcon{globe}}]}}{Canada}
+      {Computer Vision / Autonomy Engineer}{2021 - 2024}
+      \resumeItemListStart
+        \item Founding member as a computer vision engineer and end-to-end pipeline development overseeing full autonomy development from ground-up
+        \item Researched and implemented SOTA papers on depth estimation, 3D detection, Birds-Eye View generation, etc.
+        \item Researched and implemented various path-planning algorithms (A*, Hybird A*, RL/DL-based planning, etc.)
+        \item Optimized neural models to run on-the-edge, primarily on Jetson Orin via TensorRT
+        \item Utilized numerous packages (Git, Docker, etc.) and programming languages (C++, Python, JS, Elixir, Rust)
+        \item Collaborated with Simulation team, integrating Unreal Engine in planning/control tests and DL training \href{https://github.com/pilotier/d3}{[S.1]}
+        \item Modified a \textit{2024 Hyundai Kona} to autonomously control the vehicle via capturing and spoofing CAN data
+        \item Achieved successful drive fully autonomously on a closed test-track
+      \resumeItemListEnd 
+  \resumeSubheading
+    {RMAL Robotics and Manufacturing Automation Lab [\href{https://www.torontomu.ca/rmal/}{\faIcon{globe}}]}{Toronto, Canada}
+    {Researcher, Project Lead}{2018 - 2021}
+    \resumeItemListStart
+      \item Lead project for vision-based control of tendon-driven continuum robotic manipulator
+      \item Developed novel CNN architecture to regress pose of the robot end-effector directly from camera
+      \item Proposed novel e2e architecture utilizing hybrid approaches (Siamse, UNet, LSTM, etc.) to improve accuracy
+      \item Worked with OpenCV and Blender to generate dataset of 2D and 3D objects for sim2real transfer learning
+      \item Responsible for system integration of various sensors (optical, vision, force, position) of the in-house built continuum robot from API development to microcontroller programming
+      \item Researched and implemented SLAM methods for ground-truth creation for the visual servoing task
+      \item Presented paper \textit{Deep Direct Visual Servoing of Tendon-Driven Continuum Robots} at CASE 2022
+    \resumeItemListEnd
+  \resumeSubheading
+    {Myotics [\href{https://imaginecup.microsoft.com/en-us/Team/b7b45efa-1339-414a-9bfd-8aae5c291026/}{\faIcon{globe}}]}{Toronto, Canada}
+    {Founder}{2018 - 2021}
+    \resumeItemListStart
+      \item Founded a robotics start-up and prototyped a robotic kit for STEM education
+      \item Developed a new programming paradigm called \textit{Myo Code} that uses AI/NLP to code in any language
+      \item Developed the entire project using Azure infrastructure including NLP, server-less functions, and webapp
+      \item World finalist at Microsoft’s Imagine Cup 2021
+    \resumeItemListEnd
+  \resumeSubHeadingListEnd
+\vspace{-6mm}
+
+% \vspace{-6mm}
+
+\section{\textbf{Projects}}
+\vspace{-0.4mm}
+\resumeSubHeadingListStart
+
+
+\resumeProject
+  {PyROS2: Pythonic ZMQ-Based ROS Alternative}
+  {Tools: python, ZMQ, ROS, SSH}
+  {2024 - 2026}
+  {{}[\href{https://github.com/your-username/project-a}{\textcolor{darkblue}{\faGithub}}]}
+\resumeItemListStart
+  \item Developed a novel open-source python module for ROS-like rapid development based on the ZMQ architecture
+  \item Originated from a fully-custom AV stack built in-house with safety, reliability and scalability as top priority
+  \item Later milestones to eventually include multiple languages (C, Rust, Go, etc.) and ROS2 compatibility
+\resumeItemListEnd
+
+\resumeProject
+  {Ryerson Rams Robotics: Mars Rover Competition}
+  {Tools: GPS, arduino, NMEA parser, Docker, HTML/JS canvas}
+  {2018 - 2020}
+  {{}[\href{https://teamr3.ca/urc_rover.html}{\textcolor{darkblue}{\faIcon{globe}}}]}
+\resumeItemListStart
+  \item Competed in \href{https://www.youtube.com/watch?v=oeHyIzXWlGY&t=179s}{URC2019 \faIcon{youtube}}, winning second place worldwide, and \href{https://www.youtube.com/watch?v=ModBQLI2PZs&t=155s}{URC2022 \faIcon{youtube}} (cancelled due to COVID)
+  \item Collaborated in device communication via ROS between microcontrollers and computers using UDP and UART
+  \item Independently designed and programmed GPS-Arduino controller with receiving GUI for satellite map view
+  \item Used docker container with ROS to develop portable, offline web-based map viewer and navigation system
+\resumeItemListEnd
+
+\resumeProject
+  {Field Telemetrics: IoT Alarm System for Power-lines}
+  {Tools: Arduino, IMU, IoT, 4G SoM, Databases}
+  {2019}
+  {{}[\href{https://www.youtube.com/watch?v=Gu3FdY5AMH4}{\textcolor{darkblue}{\faIcon{youtube}}}]}
+\resumeItemListStart
+  \item Developed a complete, portable microcontroller system that alarms when the integrated IMU sensor vibrates
+  \item Transmits motion signals in real-time over cellular data and displays on the user dashboard
+  \item Created a \href{https://www.youtube.com/watch?v=Gu3FdY5AMH4}{demo \faIcon{youtube}} of the alarm board sending messages over 4G to local server in real-time
+\resumeItemListEnd
+
+
+\resumeProject
+  {Engineering Inspirations: YouTube Tutorial Channel}
+  {Learning and explaining concepts I learned in my courses}
+  {2018 - 2020}
+  {{}[\href{https://www.youtube.com/channel/UC4y37Jq6aRI6EvA-B2RBKng}{\textcolor{darkblue}{\faIcon{youtube}}}]}
+\resumeItemListStart
+  \item Explained course materials (Electronics \& Sensors, Biomechanics, etc.) generating significant positive feedback
+  \item Organized a team of students to support in expanding the channel resulting in its popularization
+  \item Founded, organized, managed YouTube Channel and Facebook Page which received positive attention
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{\textbf{Patents and Publications} \hfill \textcolor{darkblue}
+{\scriptsize C=Conference, J=Journal, P=Patent, S=In Submission, T=Thesis}}
+\vspace{0.2mm}
+\small{
+
+\begin{enumerate}[leftmargin=*, labelsep=0.5em, align=left, widest={[\textbf{S.1}]}, itemindent=0em, label={\textbf{[\arabic*]}]}]
+
+\item[\textbf{[T.1]}] Ibrahim Abdulhafiz. (2023). \textbf{Deep-learning Approach For 3D Shape Estimation Of Catheter Using Ultrasound}. Masters of Applied Science in Biomedical Engineering, Toronto Metropolitan University.
+
+
+\item[\textbf{[C.1]}] Ibrahim Abdulhafiz, et al. (2022). \href{https://ieeexplore.ieee.org/document/9926723}{\textbf{Deep direct visual servoing of tendon-driven continuum robots}}. In \textit{IEEE 18th International Conference on Automation Science and Engineering}, pp. 1977-1984. IEEE. August 20, 2022, Mexico City, Mexico. DOI: 10.1109/CASE49997.2022.9926723
+
+\item[\textbf{[S.1]}] Joshua Tokarsky, Ibrahim Abdulhafiz, et al. (2024). \href{https://arxiv.org/abs/2406.07667}{\textbf{PLT-D3: A High-fidelity Dynamic Driving Simulation Dataset for Stereo Depth and Scene Flow}}. Manuscript submitted for publication in \textit{NeurIPS}.
+
+% \item[\textbf{[P.1]}] Inventor 1, Your Name, Inventor 3, et al. (Year). \href{https://patentoffice.gov/patent/XXXXXXXXX}{\textbf{Title of Patent}}. Patent Office, Patent No. XXXXXXXXX. Registration Date: Date, Grant Date: Date, Publication Date: Date.
+
+\item[\textbf{[J.1]}] Somayeh Norouzi‐Ghazbi, Ali Mehrkish, Ibrahim Abdulhafiz, et al. (2021). \href{ https://doi.org/10.1111/aor.13870}{\textbf{Design and experimental evaluation of an automated catheter operating system}}. \textit{Artificial Organs}, Vol. 45, Issue 6, pp. E171-E186. DOI: 10.1111/aor.13870
+
+\item[\textbf{[J.2]}] Ibrahim Abdulhafiz \& Farrokh Janabi-Sharifi. (2023). \href{https://ieeexplore.ieee.org/abstract/document/10042968}{\textbf{A Hybrid approach to 3D shape estimation of catheters using ultrasound images}}. \textit{IEEE Robotics and Automation Letters}, Vol. 8, Issue 4, pp. 1912 - 1919. DOI: 10.1109/LRA.2023.3244415
+
+
+\end{enumerate}
+
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{\textbf{Skills}}
+\vspace{-0.4mm}
+ \resumeHeadingSkillStart
+  \resumeSubItem{Programming Languages: }
+    {C, C++, C\#, Python, MATLAB, Java, JavaScript, Elixir, Rust}
+  \resumeSubItem{Data Science \& Machine Learning: }
+    {Computer Vision, Data Science, Big Data, Deep Learning, AI, DevOps}
+\resumeSubItem{Cloud Technologies: }
+    {GCP, AWS, Azure}
+  \resumeSubItem{Computer Aided Design: }
+    {Fusion 360, Solidworks, EasyEDA, KiCad}
+  \resumeSubItem{Research Skills: }{quick learner, management experience, project lead}
+ \resumeHeadingSkillEnd
+
+\section{\textbf{Honors and Awards}}
+\vspace{-0.4mm}
+\resumeSubHeadingListStart
+
+\resumeProject
+  {World Finalists}
+  {Microsoft Imagine Cup}
+  {May 2021}
+  {{}[\href{https://techcommunity.microsoft.com/t5/student-developer-blog/2021-imagine-cup-category-feature-education/ba-p/2194622}{\textcolor{darkblue}{\faIcon{globe}}}]}
+\resumeItemListStart
+  \item Introduced a new programming paradigm called \href{https://www.youtube.com/watch?v=YbUZavIH65c}{Myo Code \faIcon{youtube}} that uses AI (NLP) to code in any language
+\resumeItemListEnd
+
+\resumeProject
+  {Norman Esch Engineering Innovation and Entrepreneurship Award}
+  {Toronto Metropolitan University}
+  {Nov 2019}
+  {{}[\href{https://www.torontomu.ca/ceie/eschawards/past-winners/}{\textcolor{darkblue}{\faIcon{globe}}}]}
+\resumeItemListStart
+  \item Stage 1 award for market analysis and validation of AI prosthetic hand
+\resumeItemListEnd
+
+\resumeProject
+  {Undergraduate Research Opportunities Award}
+  {Toronto Metropolitan University}
+  {June 2019}
+  {{}[\href{https://www.torontomu.ca/research/news-events/2019/11/uro-showcase/\#!accordion-1573052081431-faculty-of-engineering-and-architectural-science}{\textcolor{darkblue}{\faIcon{globe}}}]}
+\resumeItemListStart
+  \item Worked and presented on \textit{Control of Continuum Robots for Cardiovascular Intervention}
+\resumeItemListEnd
+
+\resumeProject
+  {Undergraduate Academic Excellence Award}
+  {Department of Biomedical Engineering, Toronto Metropolitan University}
+  {June 2018}
+  {}
+
+\resumeProject
+  {Academic Excellence and Community Building}
+  {Virtual Learning Center}
+  {June 2016}
+  {}
+
+
+\resumeSubHeadingListEnd
+
+% \vspace{-6mm}
+% \section{\textbf{Leadership Experience}}
+% \vspace{-0.4mm}
+% \resumeSubHeadingListStart
+% \resumeProject
+%   {Leadership Role A}
+%   {Organization/Institution Name}
+%   {Month Year - Month Year}
+%   {{}[\href{https://organization-a-link.com}{\textcolor{darkblue}{\faIcon{globe}}}]}
+% \resumeItemListStart
+%   \item Key responsibility or achievement in this role
+%   \item Quantifiable impact or improvement made during tenure
+%   \item Initiative taken or project led
+% \resumeItemListEnd
+
+% \resumeProject
+%   {Leadership Role B}
+%   {Organization/Institution Name}
+%   {Month Year - Month Year}
+%   {{}[\href{https://organization-b-link.com}{\textcolor{darkblue}{\faIcon{globe}}}]}
+% \resumeItemListStart
+%   \item Key responsibility or achievement in this role
+%   \item Quantifiable impact or improvement made during tenure
+%   \item Initiative taken or project led
+% \resumeItemListEnd
+
+% \resumeSubHeadingListEnd
+% \vspace{-6mm}
+
+% \section{\textbf{Volunteer Experience}}
+% \vspace{-0.4mm}
+% \resumeSubHeadingListStart
+% \resumeProject
+%   {Volunteer Role A}
+%   {Organization Name}
+%   {Month Year - Month Year}
+%   {{}[\href{https://volunteer-org-a-link.com}{\textcolor{darkblue}{\faIcon{globe}}}]}
+% \resumeItemListStart
+%   \item Key responsibility or contribution in this role
+%   \item Impact of your volunteer work
+%   \item Skills developed or applied during this experience
+% \resumeItemListEnd
+
+% \resumeProject
+%   {Volunteer Role B}
+%   {Organization Name}
+%   {Month Year - Present}
+%   {{}[\href{https://volunteer-org-b-link.com}{\textcolor{darkblue}{\faIcon{globe}}}]}
+% \resumeItemListStart
+%   \item Key responsibility or contribution in this role
+%   \item Impact of your volunteer work
+%   \item Skills developed or applied during this experience
+% \resumeItemListEnd
+
+% \resumeSubHeadingListEnd
+% \vspace{-6mm}
+
+% \section{\textbf{Professional Memberships}}
+% \vspace{-0.4mm}
+% \resumeSubHeadingListStart
+% \resumePOR{Professional Organization A}
+%     {, Membership ID: XXXXXXXX}
+%     {Month Year - Present}
+% \resumePOR{Professional Organization B}
+%     {, \href{https://membership-certificate-link.com}{Membership ID: XXXXXXXX}}
+%     {Month Year - Present}
+% \resumePOR{Professional Organization C}
+%     {, \href{https://membership-certificate-link.com}{Membership ID: XXXXXXXX}}
+%     {Month Year - Present}
+
+% \resumeSubHeadingListEnd
+% \vspace{-6mm}
+
+% \section{\textbf{Certifications}}
+% \vspace{-0.2mm}
+% \resumeSubHeadingListStart
+% \resumePOR{}{\href{https://certification-link-a.com}{
+% \textbf{Certification A}
+% }}{Month Year}
+% \resumePOR{}{
+% \textbf{Certifying Body:} {{\href{https://certification-link-b.com}{Certification B}}}}{Month Year}
+% \resumePOR{}{
+% \textbf{Certifying Body:} {{\href{https://certification-link-c.com}{Certification C}}}}{Month Year}
+% \resumePOR{}{\href{https://certification-link-d.com}{
+% \textbf{Certification D}
+% }}{Month Year}
+
+% \resumeSubHeadingListEnd
+% \vspace{-6mm}
+
+\section{\textbf{Additional Information}}
+\vspace{-0.4mm}
+\small{
+\textbf{Career Interests:} Inventor, Researcher, Engineering Manager, Project Moderator, Programmer
+
+\textbf{Personal Interests:} Community Development, Education Advocate, Teacher, Swimming and Soccer
+}
+% \vspace{-4mm}
+
+
+\section{\textbf{References}}
+\vspace{-0.2mm}
+\small{
+\begin{enumerate}[leftmargin=*,labelsep=2mm]
+   
+\item \textbf{Dr. Yue Hu}\\
+   Assistant Professor, Mechanical and Mechatronics Engineering\\
+   University of Waterloo\\
+   Email: yue.hu@uwaterloo.ca\\
+   \textit{Relationship: PhD Advisor}
+
+
+\item \textbf{Dr. Paola Ardon}\\
+   Research Director\\
+   Technology Innovation Institute\\
+   Email: paola.ardon@tii.ae\\
+   \textit{Relationship: Research Director at TII}
+
+\item \textbf{Adam Forbes}\\
+   Co-Founder \& CEO\\
+   Acurai\\
+   Email: adam@pilotier.com\\
+   \textit{Relationship: Founder and CEO of Pilotier}
+\end{enumerate}
+}
+
+\end{document}

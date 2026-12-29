@@ -1,0 +1,42 @@
+# License and attribution
+
+## CV content
+
+The CV content (experience, education, publications, contacts, references and
+all text in `cv.yaml` and its rendered outputs) is © Ibrahim Abdulhafiz.
+All rights reserved. Reuse of the personal content or referee contact details
+requires permission.
+
+## Rendering code
+
+`scripts/build.py`, `scripts/render.sh`, `assets/cv.css`, the `Makefile` and
+the GitHub Actions workflow are released under the MIT License.
+
+Copyright (c) 2026 Ibrahim Abdulhafiz
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+## LaTeX template
+
+The LaTeX preamble/commands in the generated `cv.tex` come from the
+"Academic CV LaTeX Template" by Dubasi Pavan Kumar
+(https://www.linkedin.com/in/im-pavankumar/). The template header states the
+MIT License; the template's `README.txt` states Creative Commons CC BY 4.0.
+The original template files are kept unmodified in `archive/original/` for
+provenance.

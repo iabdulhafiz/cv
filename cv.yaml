@@ -1,0 +1,321 @@
+# Canonical source of truth for Ibrahim Abdulhafiz's CV.
+#
+# Edit THIS file, then run `make render` (or `python scripts/build.py`).
+# Everything in dist/ is generated from this file - do not edit dist/ by hand.
+#
+# Conventions for LLMs and humans:
+#   - Dates: "YYYY" or "YYYY-MM", or "present". Display strings are derived.
+#   - Descriptions accept light inline Markdown: [text](url), *italic*, **bold**.
+#   - Section order follows the order of keys in this file.
+
+schema_version: 1
+
+meta:
+  updated: "2026-09"
+  language: en
+  canonical_url: https://iabdulhafiz.github.io/cv/
+  repo_url: https://github.com/iabdulhafiz/cv
+
+person:
+  name: Ibrahim Abdulhafiz
+  email: i6abdulh@uwaterloo.ca
+  links:
+    - label: LinkedIn
+      handle: iabdulhafiz
+      url: https://www.linkedin.com/in/iabdulhafiz/
+      icon: linkedin
+    - label: GitHub
+      handle: iabdulhafiz
+      url: https://github.com/iabdulhafiz
+      icon: github
+
+summary: >-
+  System Engineer with extensive experience in ML, robotics, and programming.
+  Solid foundation in control, perception, and machine learning/deep learning,
+  especially relating to humanoid robotics. Self-motivated with great leadership
+  skills and entrepreneurial talent. Open-minded and research enthusiast.
+
+education:
+  - institution: University of Waterloo
+    location: Waterloo, Canada
+    degree: Doctor of Philosophy (PhD), Mechanical and Mechatronics Engineering
+    start: "2024"
+    end: present
+    highlights:
+      - Graduate researcher at [Active and Interactive Robotics Lab](https://uwaterloo.ca/active-and-interactive-robotics-lab/)
+      - Thesis on bipedal and humanoid locomotion in human-centric environments using RL simulation
+
+  - institution: Georgia Institute of Technology
+    location: Atlanta, USA
+    degree: Master of Science (MS), Computer Science
+    start: "2023"
+    end: "2024"
+    highlights:
+      - "GPA: 3.75/4.00"
+      - Specialization in Computational Perception and Robotics, with courses for robotics, GPU design and vision AI
+      - Presented workshop on [Introduction to Robotics and ROS](https://omscs.gatech.edu/introduction-ros-industry-standard-robot-operating-system)
+
+  - institution: Toronto Metropolitan University
+    location: Toronto, Canada
+    degree: Master of Applied Science (MASc), Biomedical Engineering
+    start: "2020"
+    end: "2023"
+    highlights:
+      - "GPA: 3.83/4.33"
+      - Thesis research includes application of deep-learning of ultrasound-based catheter for 3D shape estimation
+      - Implemented novel e2e DL using modified U-Net / LSTM networks, accepted to RA-L and presented at IROS 2024
+      - Compared various classical estimation filters (Particle Filter, Kalman Filter, etc.) to estimate 3D shape of catheter
+      - Received *Teaching Assistant* for Control Systems (MEC709), covering topics about robotics, control, Simulink, etc.
+
+  - institution: Toronto Metropolitan University
+    location: Toronto, Canada
+    degree: Bachelor of Engineering (BEng), Biomedical Engineering
+    start: "2016"
+    end: "2020"
+    highlights:
+      - "GPA: 3.98/4.33"
+      - Capstone project based on EMG (muscle)-actuated prosthetic hand extended into start-up *Intelligent Prosthetics*
+      - Developed prototype of novel prosthetic hand with camera in the palm to determine grasping method
+
+experience:
+  - organization: Technology Innovation Institute
+    url: https://tii.ae
+    location: Abu Dhabi, UAE
+    title: Senior System Integration Engineer
+    start: "2026"
+    end: present
+    highlights:
+      - Working on System Design of Humanoids
+      - Training and validating custom RL and VLA loco-manipulation architectures
+      - Developing the underlying stack for humanoid operations in uncontrolled environments
+
+  - organization: G0ai / Dexabot / TIIR AI
+    url: https://g0ai.com
+    related_urls:
+      - https://dexabot.com
+      - https://tiir.ai
+    location: Toronto, Canada
+    title: Founder and Consultant
+    start: "2024"
+    end: present
+    highlights:
+      - Founded and led the startup to accelerate embodied AI development
+      - Fusing teleoperation with autonomy to enable early deployment of autonomous robotic agents
+      - Achieved first-of-a-kind teleoperation drive on a car (robotic test platform) conducted via mobile data over 3,000 km away with custom-built hardware interface [[DEMO]](https://www.youtube.com/watch?v=f2BrYkOUU0o)
+      - Worked on a consulting project that uses drones for security and autonomous delivery
+      - Successfully developed a novel patentable autonomous payload deployment system.
+      - Deployed a 100% autonomous flight using combination of in-house developed and open-source hardware and software (PX4, Ardupilot, QGC, ROS, Arduino, etc.)
+
+  - organization: Pilotier
+    url: https://www.pilotier.com
+    location: Canada
+    title: Computer Vision / Autonomy Engineer
+    start: "2021"
+    end: "2024"
+    highlights:
+      - Founding member as a computer vision engineer and end-to-end pipeline development overseeing full autonomy development from ground-up
+      - Researched and implemented SOTA papers on depth estimation, 3D detection, Birds-Eye View generation, etc.
+      - Researched and implemented various path-planning algorithms (A*, Hybrid A*, RL/DL-based planning, etc.)
+      - Optimized neural models to run on-the-edge, primarily on Jetson Orin via TensorRT
+      - Utilized numerous packages (Git, Docker, etc.) and programming languages (C++, Python, JS, Elixir, Rust)
+      - Collaborated with Simulation team, integrating Unreal Engine in planning/control tests and DL training [[S.1]](https://github.com/pilotier/d3)
+      - Modified a *2024 Hyundai Kona* to autonomously control the vehicle via capturing and spoofing CAN data
+      - Achieved successful drive fully autonomously on a closed test-track
+
+  - organization: RMAL Robotics and Manufacturing Automation Lab
+    url: https://www.torontomu.ca/rmal/
+    location: Toronto, Canada
+    title: Researcher, Project Lead
+    start: "2018"
+    end: "2021"
+    highlights:
+      - Lead project for vision-based control of tendon-driven continuum robotic manipulator
+      - Developed novel CNN architecture to regress pose of the robot end-effector directly from camera
+      - Proposed novel e2e architecture utilizing hybrid approaches (Siamese, UNet, LSTM, etc.) to improve accuracy
+      - Worked with OpenCV and Blender to generate dataset of 2D and 3D objects for sim2real transfer learning
+      - Responsible for system integration of various sensors (optical, vision, force, position) of the in-house built continuum robot from API development to microcontroller programming
+      - Researched and implemented SLAM methods for ground-truth creation for the visual servoing task
+      - Presented paper *Deep Direct Visual Servoing of Tendon-Driven Continuum Robots* at CASE 2022
+
+  - organization: Myotics
+    url: https://imaginecup.microsoft.com/en-us/Team/b7b45efa-1339-414a-9bfd-8aae5c291026/
+    location: Toronto, Canada
+    title: Founder
+    start: "2018"
+    end: "2021"
+    highlights:
+      - Founded a robotics start-up and prototyped a robotic kit for STEM education
+      - Developed a new programming paradigm called *Myo Code* that uses AI/NLP to code in any language
+      - Developed the entire project using Azure infrastructure including NLP, server-less functions, and webapp
+      - World finalist at Microsoft's Imagine Cup 2021
+
+projects:
+  - name: "PyROS2: Pythonic ZMQ-Based ROS Alternative"
+    tools: [Python, ZMQ, ROS, SSH]
+    start: "2024"
+    end: "2026"
+    links: []
+    highlights:
+      - Developed a novel open-source python module for ROS-like rapid development based on the ZMQ architecture
+      - Originated from a fully-custom AV stack built in-house with safety, reliability and scalability as top priority
+      - Later milestones to eventually include multiple languages (C, Rust, Go, etc.) and ROS2 compatibility
+
+  - name: "Ryerson Rams Robotics: Mars Rover Competition"
+    tools: [GPS, Arduino, NMEA parser, Docker, HTML/JS canvas]
+    start: "2018"
+    end: "2020"
+    links:
+      - url: https://teamr3.ca/urc_rover.html
+        icon: globe
+    highlights:
+      - Competed in [URC2019](https://www.youtube.com/watch?v=oeHyIzXWlGY&t=179s), winning second place worldwide, and [URC2022](https://www.youtube.com/watch?v=ModBQLI2PZs&t=155s) (cancelled due to COVID)
+      - Collaborated in device communication via ROS between microcontrollers and computers using UDP and UART
+      - Independently designed and programmed GPS-Arduino controller with receiving GUI for satellite map view
+      - Used docker container with ROS to develop portable, offline web-based map viewer and navigation system
+
+  - name: "Field Telemetrics: IoT Alarm System for Power-lines"
+    tools: [Arduino, IMU, IoT, 4G SoM, Databases]
+    start: "2019"
+    end: "2019"
+    links:
+      - url: https://www.youtube.com/watch?v=Gu3FdY5AMH4
+        icon: youtube
+    highlights:
+      - Developed a complete, portable microcontroller system that alarms when the integrated IMU sensor vibrates
+      - Transmits motion signals in real-time over cellular data and displays on the user dashboard
+      - Created a [demo](https://www.youtube.com/watch?v=Gu3FdY5AMH4) of the alarm board sending messages over 4G to local server in real-time
+
+  - name: "Engineering Inspirations: YouTube Tutorial Channel"
+    note: Learning and explaining concepts I learned in my courses
+    start: "2018"
+    end: "2020"
+    links:
+      - url: https://www.youtube.com/channel/UC4y37Jq6aRI6EvA-B2RBKng
+        icon: youtube
+    highlights:
+      - Explained course materials (Electronics & Sensors, Biomechanics, etc.) generating significant positive feedback
+      - Organized a team of students to support in expanding the channel resulting in its popularization
+      - Founded, organized, managed YouTube Channel and Facebook Page which received positive attention
+
+publications:
+  legend: "C=Conference, J=Journal, P=Patent, S=In Submission, T=Thesis"
+  items:
+    - id: T.1
+      type: thesis
+      authors: Ibrahim Abdulhafiz
+      year: 2023
+      title: Deep-learning Approach For 3D Shape Estimation Of Catheter Using Ultrasound
+      venue: Master of Applied Science in Biomedical Engineering, Toronto Metropolitan University
+
+    - id: C.1
+      type: conference
+      authors: Ibrahim Abdulhafiz, et al.
+      year: 2022
+      title: Deep Direct Visual Servoing of Tendon-Driven Continuum Robots
+      venue: IEEE 18th International Conference on Automation Science and Engineering (CASE)
+      pages: 1977-1984
+      publisher: IEEE
+      date: August 20, 2022
+      location: Mexico City, Mexico
+      doi: 10.1109/CASE49997.2022.9926723
+      url: https://ieeexplore.ieee.org/document/9926723
+
+    - id: S.1
+      type: submitted
+      authors: Joshua Tokarsky, Ibrahim Abdulhafiz, et al.
+      year: 2024
+      title: "PLT-D3: A High-fidelity Dynamic Driving Simulation Dataset for Stereo Depth and Scene Flow"
+      venue: NeurIPS
+      status: Manuscript submitted for publication
+      url: https://arxiv.org/abs/2406.07667
+
+    - id: J.1
+      type: journal
+      authors: Somayeh Norouzi-Ghazbi, Ali Mehrkish, Ibrahim Abdulhafiz, et al.
+      year: 2021
+      title: Design and experimental evaluation of an automated catheter operating system
+      venue: Artificial Organs
+      volume: 45
+      issue: 6
+      pages: E171-E186
+      doi: 10.1111/aor.13870
+      url: https://doi.org/10.1111/aor.13870
+
+    - id: J.2
+      type: journal
+      authors: Ibrahim Abdulhafiz, Farrokh Janabi-Sharifi
+      year: 2023
+      title: A Hybrid approach to 3D shape estimation of catheters using ultrasound images
+      venue: IEEE Robotics and Automation Letters
+      volume: 8
+      issue: 4
+      pages: 1912-1919
+      doi: 10.1109/LRA.2023.3244415
+      url: https://ieeexplore.ieee.org/abstract/document/10042968
+
+skills:
+  - category: "Programming Languages"
+    items: [C, C++, C#, Python, MATLAB, Java, JavaScript, Elixir, Rust]
+  - category: "Data Science & Machine Learning"
+    items: [Computer Vision, Data Science, Big Data, Deep Learning, AI, DevOps]
+  - category: "Cloud Technologies"
+    items: [GCP, AWS, Azure]
+  - category: "Computer Aided Design"
+    items: [Fusion 360, Solidworks, EasyEDA, KiCad]
+  - category: "Research Skills"
+    items: [quick learner, management experience, project lead]
+
+awards:
+  - title: World Finalists
+    issuer: Microsoft Imagine Cup
+    date: "2021-05"
+    url: https://techcommunity.microsoft.com/t5/student-developer-blog/2021-imagine-cup-category-feature-education/ba-p/2194622
+    highlights:
+      - Introduced a new programming paradigm called [Myo Code](https://www.youtube.com/watch?v=YbUZavIH65c) that uses AI (NLP) to code in any language
+
+  - title: Norman Esch Engineering Innovation and Entrepreneurship Award
+    issuer: Toronto Metropolitan University
+    date: "2019-11"
+    url: https://www.torontomu.ca/ceie/eschawards/past-winners/
+    highlights:
+      - Stage 1 award for market analysis and validation of AI prosthetic hand
+
+  - title: Undergraduate Research Opportunities Award
+    issuer: Toronto Metropolitan University
+    date: "2019-06"
+    url: https://www.torontomu.ca/research/news-events/2019/11/uro-showcase/#!accordion-1573052081431-faculty-of-engineering-and-architectural-science
+    highlights:
+      - Worked and presented on *Control of Continuum Robots for Cardiovascular Intervention*
+
+  - title: Undergraduate Academic Excellence Award
+    issuer: Department of Biomedical Engineering, Toronto Metropolitan University
+    date: "2018-06"
+
+  - title: Academic Excellence and Community Building
+    issuer: Virtual Learning Center
+    date: "2016-06"
+
+additional_information:
+  - label: "Career Interests"
+    value: Inventor, Researcher, Engineering Manager, Project Moderator, Programmer
+  - label: "Personal Interests"
+    value: Community Development, Education Advocate, Teacher, Swimming and Soccer
+
+references:
+  - name: Dr. Yue Hu
+    title: Assistant Professor, Mechanical and Mechatronics Engineering
+    organization: University of Waterloo
+    email: yue.hu@uwaterloo.ca
+    relationship: PhD Advisor
+
+  - name: Dr. Paola Ardon
+    title: Research Director
+    organization: Technology Innovation Institute
+    email: paola.ardon@tii.ae
+    relationship: Research Director at TII
+
+  - name: Adam Forbes
+    title: Co-Founder & CEO
+    organization: Acurai
+    email: adam@pilotier.com
+    relationship: Founder and CEO of Pilotier
