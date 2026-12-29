@@ -62,22 +62,27 @@ jobs:
             echo "dist/ is already up to date"
           else
             git commit -m "chore: re-render CV outputs [skip ci]"
+            git pull --rebase origin main
             git push
           fi
 
       - name: Publish PDF to GitHub Release
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: cv-latest
-          name: Latest CV (PDF)
-          body: |
-            Auto-generated from `cv.yaml` by the Render CV workflow.
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view cv-latest >/dev/null 2>&1; then
+            gh release upload cv-latest dist/Ibrahim_Abdulhafiz_CV.pdf --clobber
+          else
+            gh release create cv-latest dist/Ibrahim_Abdulhafiz_CV.pdf \
+              --title "Latest CV (PDF)" \
+              --latest \
+              --notes "Auto-generated from cv.yaml by the Render CV workflow.
 
-            Direct PDF download: https://github.com/iabdulhafiz/cv/releases/latest/download/Ibrahim_Abdulhafiz_CV.pdf
-            Web version: https://iabdulhafiz.github.io/cv/
-          files: dist/Ibrahim_Abdulhafiz_CV.pdf
-          make_latest: true
+          Direct PDF download: https://github.com/iabdulhafiz/cv/releases/latest/download/Ibrahim_Abdulhafiz_CV.pdf
+
+          Web version: https://iabdulhafiz.github.io/cv/"
+          fi
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
