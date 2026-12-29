@@ -37,8 +37,14 @@ jobs:
             texlive-fonts-recommended \
             texlive-fonts-extra \
             texlive-pictures \
+            lmodern \
             ghostscript \
             poppler-utils
+          # Ubuntu's lmodern ships omllmm.fd in lowercase, but cfr-lm asks for
+          # OMLlmm.fd (TeX Live on macOS is case-insensitive, Linux is not).
+          # Provide the uppercase alias through TEXMFHOME so pdflatex finds it.
+          mkdir -p "$HOME/texmf/tex/latex/lmodern-compat"
+          ln -sf /usr/share/texmf/tex/latex/lm/omllmm.fd "$HOME/texmf/tex/latex/lmodern-compat/OMLlmm.fd"
 
       - name: Install Python dependencies
         run: pip install -r requirements.txt
@@ -58,6 +64,20 @@ jobs:
             git commit -m "chore: re-render CV outputs [skip ci]"
             git push
           fi
+
+      - name: Publish PDF to GitHub Release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: cv-latest
+          name: Latest CV (PDF)
+          body: |
+            Auto-generated from `cv.yaml` by the Render CV workflow.
+
+            Direct PDF download: https://github.com/iabdulhafiz/cv/releases/latest/download/Ibrahim_Abdulhafiz_CV.pdf
+            Web version: https://iabdulhafiz.github.io/cv/
+          files: dist/Ibrahim_Abdulhafiz_CV.pdf
+          make_latest: true
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

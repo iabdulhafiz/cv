@@ -6,7 +6,20 @@
 
 An **LLM-friendly CV**: one structured YAML file is the single source of truth, and a small Python renderer turns it into a PDF, an HTML page, Markdown, JSON and plain text — all deterministic, all committed under [`dist/`](dist/).
 
-**Live HTML:** https://iabdulhafiz.github.io/cv/ · **PDF:** https://iabdulhafiz.github.io/cv/Ibrahim_Abdulhafiz_CV.pdf · **For LLMs:** [`llms.txt`](llms.txt)
+### 📄 Share the PDF
+
+| What | Link |
+| --- | --- |
+| **PDF (always latest, one click to download)** | **https://github.com/iabdulhafiz/cv/releases/latest/download/Ibrahim_Abdulhafiz_CV.pdf** |
+| PDF (hosted on GitHub Pages) | https://iabdulhafiz.github.io/cv/Ibrahim_Abdulhafiz_CV.pdf |
+| Web version (HTML, same content) | https://iabdulhafiz.github.io/cv/ |
+| For LLMs | [`llms.txt`](llms.txt) |
+
+The PDF in [`dist/Ibrahim_Abdulhafiz_CV.pdf`](dist/Ibrahim_Abdulhafiz_CV.pdf) is regenerated on every push and published both to GitHub Pages and as an asset on the [`cv-latest` release](https://github.com/iabdulhafiz/cv/releases/latest), so the links above never go stale.
+
+### 📄 PDFs for different audiences
+
+The workflow produces one PDF per render; to make a tailored version (e.g. a shorter résumé for a specific role), ask an LLM to edit a copy of `cv.yaml` per [`AGENTS.md`](AGENTS.md) and run `./scripts/render.sh --out out/<name>` — the PDF lands at `out/<name>/Ibrahim_Abdulhafiz_CV.pdf`.
 
 [![CV page 1 preview](dist/preview.png)](dist/Ibrahim_Abdulhafiz_CV.pdf)
 
@@ -96,11 +109,12 @@ Everything in [`dist/`](dist/) is generated from [`cv.yaml`](cv.yaml):
 Every push to `main` (or a manual **Render CV → Run workflow**) triggers [`render.yml`](.github/workflows/render.yml), which:
 
 1. installs TeX Live, Ghostscript, Poppler and PyYAML,
-2. runs `python scripts/build.py --require-pdf`,
+2. runs `python scripts/build.py --require-pdf`, which produces the **PDF** plus HTML/Markdown/JSON/TXT/TeX and `preview.png`,
 3. if `dist/` changed, commits the refreshed outputs back to `main` (`[skip ci]`),
-4. deploys `dist/` to GitHub Pages and uploads it as the `cv-render` workflow artifact.
+4. refreshes the [`cv-latest` release](https://github.com/iabdulhafiz/cv/releases/latest) with the new PDF (stable share link),
+5. deploys `dist/` to GitHub Pages and uploads it as the `cv-render` workflow artifact.
 
-So the usual edit loop is: change `cv.yaml` on GitHub → wait for the Action → HTML/PDF are live and `dist/` is updated.
+So the usual edit loop is: change `cv.yaml` on GitHub → wait for the Action → the PDF is live and `dist/` is updated. To share the CV, send people **https://github.com/iabdulhafiz/cv/releases/latest/download/Ibrahim_Abdulhafiz_CV.pdf**.
 
 ### Locally
 
